@@ -8,8 +8,8 @@
     "de": "FranklinWH-Heimspeicher: Ladestand, Solar-, Netz- und Hausleistung",
     "es": "Baterías domésticas FranklinWH: carga, solar, red y consumo de la casa"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-franklinwh:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-franklinwh:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-franklinwh/main/cover.png",
   "categories": ["energy"],

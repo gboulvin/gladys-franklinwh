@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - First version of the FranklinWH integration: one device per aGate gateway (battery level, battery charge and discharge power, solar, grid import and export, home consumption), read from the FranklinWH cloud.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and demo scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-franklinwh/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-franklinwh/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-franklinwh/releases/tag/v1.1.0
