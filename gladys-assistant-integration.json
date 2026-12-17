@@ -3,79 +3,119 @@
   "type": "device",
   "name": "FranklinWH",
   "description": {
-    "en": "Batteries domestiques FranklinWH",
-    "fr": "Intégration FranklinWH pour Gladys Assistant.",
-    "de": "FranklinWH-Integration für Gladys Assistant.",
-    "es": "Integración de FranklinWH para Gladys Assistant."
+    "en": "FranklinWH home batteries: charge level, solar, grid and home power",
+    "fr": "Batteries domestiques FranklinWH : charge, solaire, réseau et consommation",
+    "de": "FranklinWH-Heimspeicher: Ladestand, Solar-, Netz- und Hausleistung",
+    "es": "Baterías domésticas FranklinWH: carga, solar, red y consumo de la casa"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-franklinwh:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-franklinwh/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Your FranklinWH account",
+        "fr": "Votre compte FranklinWH",
+        "de": "Ihr FranklinWH-Konto",
+        "es": "Su cuenta FranklinWH"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Use the e-mail and password of the FranklinWH mobile app. Data is read from the FranklinWH cloud.",
+        "fr": "Utilisez l'e-mail et le mot de passe de l'application FranklinWH. Les données viennent du cloud FranklinWH.",
+        "de": "Verwenden Sie E-Mail und Passwort der FranklinWH-App. Die Daten stammen aus der FranklinWH-Cloud.",
+        "es": "Use el correo y la contraseña de la app FranklinWH. Los datos provienen de la nube de FranklinWH."
+      }
     },
     {
-      "key": "latitude",
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
+    },
+    {
+      "key": "gateway_id",
+      "type": "string",
+      "label": {
+        "en": "Gateway id (optional)",
+        "fr": "Identifiant de passerelle (facultatif)",
+        "de": "Gateway-ID (optional)",
+        "es": "ID de pasarela (opcional)"
+      },
+      "description": {
+        "en": "Leave empty to use every gateway of the account.",
+        "fr": "Laissez vide pour utiliser toutes les passerelles du compte.",
+        "de": "Leer lassen, um alle Gateways des Kontos zu nutzen.",
+        "es": "Déjelo vacío para usar todas las pasarelas de la cuenta."
+      },
+      "placeholder": {
+        "en": "e.g. 100123456789",
+        "fr": "ex. 100123456789",
+        "de": "z. B. 100123456789",
+        "es": "p. ej. 100123456789"
+      },
+      "required": false
+    },
+    {
+      "key": "low_battery_threshold",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für niedrigen Ladestand (%)",
+        "es": "Umbral de batería baja (%)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "The \"Battery low\" scene trigger fires when the level falls to this value.",
+        "fr": "Le déclencheur « Batterie faible » part quand le niveau descend à cette valeur.",
+        "de": "Der Auslöser „Batterie niedrig“ feuert, wenn der Ladestand diesen Wert erreicht.",
+        "es": "El disparador «Batería baja» se activa cuando el nivel baja a este valor."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 20,
+      "min": 1,
+      "max": 99
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +125,248 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Batterie niedrig",
+        "es": "Batería baja"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The battery level fell to the low threshold of the configuration.",
+        "fr": "Le niveau de batterie est descendu au seuil bas de la configuration.",
+        "de": "Der Ladestand ist auf die Schwelle der Konfiguration gefallen.",
+        "es": "El nivel de batería bajó hasta el umbral de la configuración."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Gateway",
+            "fr": "Passerelle",
+            "de": "Gateway",
+            "es": "Pasarela"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "soc",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Ladestand (%)",
+            "es": "Nivel de batería (%)"
+          }
         },
         {
-          "key": "target",
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (%)",
+            "fr": "Seuil (%)",
+            "de": "Schwelle (%)",
+            "es": "Umbral (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "work_mode_changed",
+      "label": {
+        "en": "Work mode changed",
+        "fr": "Mode de fonctionnement modifié",
+        "de": "Betriebsmodus geändert",
+        "es": "Modo de funcionamiento cambiado"
+      },
+      "description": {
+        "en": "The gateway switched to another operating mode.",
+        "fr": "La passerelle est passée à un autre mode de fonctionnement.",
+        "de": "Das Gateway wechselte in einen anderen Betriebsmodus.",
+        "es": "La pasarela cambió a otro modo de funcionamiento."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Gateway",
+            "fr": "Passerelle",
+            "de": "Gateway",
+            "es": "Pasarela"
+          }
+        },
+        {
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "time_of_use",
+              "label": {
+                "en": "Time of use",
+                "fr": "Heures creuses/pleines",
+                "de": "Zeitvariabel",
+                "es": "Por franjas"
+              }
+            },
+            {
+              "value": "self_consumption",
+              "label": {
+                "en": "Self-consumption",
+                "fr": "Autoconsommation",
+                "de": "Eigenverbrauch",
+                "es": "Autoconsumo"
+              }
+            },
+            {
+              "value": "emergency_backup",
+              "label": {
+                "en": "Emergency backup",
+                "fr": "Secours",
+                "de": "Notstrom",
+                "es": "Respaldo de emergencia"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh battery data",
+        "fr": "Rafraîchir les données de la batterie",
+        "de": "Batteriedaten aktualisieren",
+        "es": "Actualizar datos de la batería"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the FranklinWH cloud now and return the fresh values.",
+        "fr": "Lit le cloud FranklinWH maintenant et renvoie les valeurs.",
+        "de": "Liest die FranklinWH-Cloud jetzt und liefert die Werte.",
+        "es": "Lee la nube FranklinWH ahora y devuelve los valores."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Gateway",
+            "fr": "Passerelle",
+            "de": "Gateway",
+            "es": "Pasarela"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "soc",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Ladestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Work mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
+        },
+        {
+          "key": "home_kw",
+          "type": "number",
+          "label": {
+            "en": "Home power (kW)",
+            "fr": "Consommation maison (kW)",
+            "de": "Hausleistung (kW)",
+            "es": "Consumo de la casa (kW)"
+          }
+        },
+        {
+          "key": "solar_kw",
+          "type": "number",
+          "label": {
+            "en": "Solar power (kW)",
+            "fr": "Production solaire (kW)",
+            "de": "Solarleistung (kW)",
+            "es": "Producción solar (kW)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "battery_status",
+      "label": {
+        "en": "Battery status",
+        "fr": "État de la batterie",
+        "de": "Batteriestatus",
+        "es": "Estado de la batería"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery level, home and solar power, work mode and a refresh button.",
+        "fr": "Niveau de batterie, maison, solaire, mode et bouton de rafraîchissement.",
+        "de": "Ladestand, Haus- und Solarleistung, Modus und Aktualisieren-Knopf.",
+        "es": "Nivel de batería, casa, solar, modo y botón de actualización."
+      },
+      "icon": "battery",
+      "action_timeout_seconds": 30
     }
   ]
 }

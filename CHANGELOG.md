@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the FranklinWH integration, created from the Gladys JavaScript template.
+- First version of the FranklinWH integration: one device per aGate gateway (battery level, battery charge and discharge power, solar, grid import and export, home consumption), read from the FranklinWH cloud.
+- Scene triggers `battery_low` and `work_mode_changed`, scene action `refresh_data`, dashboard widget `battery_status`, and the `test_connection` button.
+- Descriptions and texts in English, French, German and Spanish; cover image and documentation.
+
+### Removed
+
+- The demo devices, weather provider and demo scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-franklinwh/commits/main
